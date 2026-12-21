@@ -1,0 +1,5 @@
+.review/
+.DS_Store
+*.log
+content/drafts/
+scripts/seed_content.py

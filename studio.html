@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>內容工作室 · 糖糖研究所</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script src="assets/js/studio.js" defer></script>
+</head>
+<body class="site">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="糖糖研究所 — 返回首頁">
+        <span class="wordmark__name">糖糖研究所</span>
+        <span class="wordmark__en">CONTENT STUDIO</span>
+      </a>
+      <p class="studio__links"><a href="app.html#/community">會員區</a><a href="index.html">公開首頁</a></p>
+    </div>
+  </header>
+
+  <main class="wrap studio">
+    <header class="studio__head">
+      <h1>內容工作室</h1>
+      <p>喺呢部機改 <code>content.json</code>，然後下載取代 repo 入面嗰份、build、push。呢頁唔會上傳任何嘢。</p>
+    </header>
+
+    <p class="studio__status" id="studio-status" role="status">載入內容中…</p>
+
+    <div class="studio__grid">
+      <section class="studio-card">
+        <h2>加一條社群動態</h2>
+        <form id="post-form" class="studio-form">
+          <label>類型
+            <select name="type">
+              <option>作品</option><option>公告</option><option>課室</option><option>糖糖的話</option><option>動態</option>
+            </select>
+          </label>
+          <label>日期 <input type="date" name="date" required></label>
+          <label>標題 <input type="text" name="title" required maxlength="120" placeholder="例：《街場故事》第 9 集上線"></label>
+          <label>正文（可以用 **粗體** 同 [文字](#/work/streetball) 連結）
+            <textarea name="text" rows="4"></textarea></label>
+          <label>連結（可以留空）<input type="text" name="link" placeholder="#/work/streetball"></label>
+          <label>連結文字 <input type="text" name="linkLabel" maxlength="40" placeholder="睇作品"></label>
+          <button class="btn btn--pink" type="submit">加入 draft</button>
+        </form>
+      </section>
+
+      <section class="studio-card">
+        <h2>加一條更新日誌</h2>
+        <form id="log-form" class="studio-form">
+          <label>日期 <input type="date" name="date" required></label>
+          <label>類型 <input type="text" name="kind" required maxlength="12" placeholder="作品 / 課室 / 公告"></label>
+          <label>標題 <input type="text" name="title" required maxlength="120"></label>
+          <label>一句說明 <textarea name="text" rows="2"></textarea></label>
+          <label>連結 <input type="text" name="link" placeholder="#/work/rainy-street"></label>
+          <label>連結文字 <input type="text" name="linkLabel" maxlength="40"></label>
+          <button class="btn btn--pink" type="submit">加入 draft</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="studio-card studio__drafts">
+      <h2>待輸出嘅改動</h2>
+      <p id="draft-count">未加入任何改動。</p>
+      <ul id="draft-list" class="studio-list"></ul>
+      <div class="studio__actions">
+        <button class="btn btn--pink" type="button" id="download-btn">下載 content.json</button>
+        <button class="btn btn--ghost" type="button" id="copy-btn">複製 JSON</button>
+        <button class="btn btn--ghost" type="button" id="reset-btn">重設</button>
+      </div>
+      <ol class="studio-howto">
+        <li>下載 <code>content.json</code>。</li>
+        <li>放入 <code>tangtang-club/content/content.json</code>（蓋過原檔）。</li>
+        <li>喺 terminal 跑 <code>python3 scripts/build_content.py</code>，再 commit + push。</li>
+        <li>如果改咗其他網頁字句，亦要跑 <code>scripts/build_fonts.py</code>（新字可能需要字型 subset）。</li>
+      </ol>
+    </section>
+
+    <details class="studio-card studio__raw">
+      <summary><h2>高級：直接編輯完整 JSON</h2></summary>
+      <p>成個 content.json 都可以改。撳「套用 JSON」後再下載。</p>
+      <textarea id="raw-json" spellcheck="false" aria-label="完整 content.json"></textarea>
+      <button class="btn btn--ghost" type="button" id="apply-raw">套用 JSON</button>
+      <p id="raw-msg" role="status"></p>
+    </details>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+</body>
+</html>

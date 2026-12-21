@@ -1,0 +1,21 @@
+{
+  "name": "糖糖研究所 TONG TONG LAB",
+  "version": "1.0.0",
+  "updated": "2026-12-21",
+  "world": "film-club membership desk",
+  "colors": {
+    "ink": "#0b1925", "ink2": "#122a3a", "ink3": "#1b3a4c", "inkMute": "#4e6370",
+    "cream": "#f4eee1", "cream2": "#eadfcc", "paper": "#fffbf3",
+    "pink": "#ff9fbb", "pink2": "#ffc1d2", "berry": "#922b4d",
+    "aqua": "#a6e8e0", "aqua2": "#c7f4ee", "gold": "#e9bd79"
+  },
+  "fonts": {
+    "display": "Chiron GoRound TC 900",
+    "body": "Noto Sans TC 400/500/700",
+    "meta": "Barlow Condensed 600/700",
+    "japanese": "Shippori Mincho 700"
+  },
+  "radii": { "card": "16px", "cardLg": "26px", "pill": "999px" },
+  "breakpoints": { "landingNav": "900px", "rail": "1000px", "communitySide": "1080px", "ticket": "860px" },
+  "signature": ["hero film strip", "52-shot timeline", "YouTube mosaic toggle", "HK$1 ticket"]
+}
