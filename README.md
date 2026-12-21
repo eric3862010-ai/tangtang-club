@@ -75,7 +75,7 @@
   - 75 秒 9:16（由完成版 2:40–3:55 = 160–235s 裁）：0–52 秒。
   - 街場故事：EP04 19.5–24.5、EP06 14.5–30、EP08 14–30（已烘入該 3 個 ep04/06/08 mp4）。
 - **技術**：FFmpeg `pixelize`（MV 1080p `w=24:h=24`、街場 854×480 `w=20:h=20`）加 `enable='between(t,…)'`，由 4K 原檔一次過 encode。舊 canvas overlay／切換掣／`state.mode` 已刪。
-- **未打格 assets**：`rainy-street-final-1080p.mp4`、`rainy-street-final-vertical-1080p.mp4` 已刪；old commit 會用 orphan rewrite 清走（見 git log）。
+- **未打格 assets**：`rainy-street-final-1080p.mp4`、`rainy-street-final-vertical-1080p.mp4` 已刪。公開 repo 已重新建立（唯一 commit `8b46a7f`）；舊 repo（連舊 commit）改名做 `tangtang-club-uncensored-archive` 並設 private。
 - 改 ranges 之後要重新 encode safe master（唔係改 JS）；`content.json` 嘅 ranges 只用嚟顯示打格時段。
 
 ## 檔案結構
